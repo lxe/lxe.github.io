@@ -48,12 +48,13 @@
   td:first-child { color: var(--muted); }
   td a { color: var(--muted); font-size: .8em; }
   table.verbs td:first-child { color: var(--accent); font-weight: 600; width: 7rem; }
-  .pair { display: block; gap: .75rem; margin: 0 0 1.5rem; }
+  .pair { display: grid; gap: .75rem; margin: 0 0 1.5rem; }
   .pair div { padding: .9rem 1.1rem; border-radius: 6px; background: var(--quote); }
   .pair .plain { color: var(--muted); }
   .pair .claudish { border-left: 3px solid var(--accent); }
   .label { display: block; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .35rem; color: var(--muted); }
   
+  @media (min-width: 720px) { .pair { grid-template-columns: 1fr 1fr; } }
   footer { margin-top: 4rem; color: var(--muted); font-size: .85rem; font-family: ui-sans-serif, system-ui, sans-serif; }
 </style>
 </head>
@@ -70,9 +71,9 @@
 <p>Each period closes one fact. No colon. No semicolon. No dash. The prepositions stay out. The word order carries the link.</p>
 <p>No sentence leans on the one before. The reader does the sequence. The No-Each pair closes a case. Two sentences.</p>
 <table>
-  <tr><th>Wikipedia</th><th>Claudish</th></tr>
-  <tr><td>None of the processes can make any progress. <a href="https://en.wikipedia.org/wiki/Deadlock_(computer_science)">Deadlock</a></td><td>No process gets the next step. Each one waits.</td></tr>
-  <tr><td>Cache writes must eventually be propagated to the backing store. <a href="https://en.wikipedia.org/wiki/Cache_(computing)">Cache</a></td><td>The backing store needs each cache write. The write lands later.</td></tr>
+  <tr><th>Plain</th><th>Claudish</th></tr>
+  <tr><td>So we&#x27;ve been chasing this hang for most of the afternoon, and it turns out the retry logic grabs a lock and just sits on it. The worker needs that same lock, and since there&#x27;s no timeout, everything behind it just piles up and waits.</td><td>The retry path holds the lock the worker needs. No timeout clears it. Each request waits.</td></tr>
+  <tr><td>I went through all the services this morning and none of them are sending the old header anymore, which is good. They&#x27;re all on the new one too, so I think we&#x27;re fine to flip the flag.</td><td>No route drops the old header. Each service gets the new one. The flag can land.</td></tr>
 </table>
 
 <h2>Subjects and verbs</h2>
@@ -92,61 +93,66 @@
   <tr><td>names</td><td>sets or identifies</td></tr>
 </table>
 <table>
-  <tr><th>Wikipedia</th><th>Claudish</th></tr>
-  <tr><td>Knowing the exact execution time of each task is an extremely rare situation. <a href="https://en.wikipedia.org/wiki/Load_balancing_(computing)">Load balancing</a></td><td>No scheduler holds the exact run time. Each task keeps its own.</td></tr>
+  <tr><th>Plain</th><th>Claudish</th></tr>
+  <tr><td>We moved session state into the cache last week, so that&#x27;s where it lives now. The gateway is still what checks the tokens, and honestly that part hasn&#x27;t changed at all.</td><td>The cache owns the session state. The gateway takes the token. That side keeps the old shape.</td></tr>
+  <tr><td>I put the region in the config file, so you don&#x27;t have to pass it on the command line anymore.</td><td>The config names the region. The CLI flag drops out.</td></tr>
 </table>
 
 <h2>Naming</h2>
 <p>The work gets a label at first sight. The label keeps it after. A proper noun plus one head word. Path, side, case, check, pass, fix, window, step, call, spec. No definition follows. The name carries it.</p>
 <p>The definite article does the back reference. The team already holds the label. No vague noun. No thing. No stuff. No issue. Each reference names one piece of work.</p>
 <table>
-  <tr><th>Wikipedia</th><th>Claudish</th></tr>
-  <tr><td>Successive dynasties expanded the wall system. <a href="https://en.wikipedia.org/wiki/Great_Wall_of_China">Great Wall of China</a></td><td>Each dynasty took the wall system further. No single one owns it.</td></tr>
+  <tr><th>Plain</th><th>Claudish</th></tr>
+  <tr><td>The billing bug is still open, I haven&#x27;t had time to look at it. I want to get the Postgres change out first, and then I&#x27;ll go back and take another look at the auth stuff, because I think we kind of rushed it.</td><td>The billing case stays open. The Postgres fix lands first. The auth path needs the second pass.</td></tr>
 </table>
 
 <h2>Numbers</h2>
 <p>Each checked count goes in. The context owns the unit. A number takes the object slot. The queue holds 340.</p>
 <p>A tally takes its own sentence. It follows the claim. N of M. All N. The bare number. Exact values only. No about. No roughly. An uncounted number stays out.</p>
 <table>
-  <tr><th>Wikipedia</th><th>Claudish</th></tr>
-  <tr><td>As of May 2024, 340 people have died on Everest. <a href="https://en.wikipedia.org/wiki/Mount_Everest">Mount Everest</a></td><td>Everest holds 340. The May 2024 count.</td></tr>
+  <tr><th>Plain</th><th>Claudish</th></tr>
+  <tr><td>We landed the database change a few hours ago, and it seems to be working fine. There was an alert at 3:30, but it cleared on its own, and it looks like it was a transient network thing. The queue&#x27;s sitting at like 340 right now, which is normal for this time of day.</td><td>The migration landed. The 3:30 alert cleared. The network side owns it. The queue holds 340.</td></tr>
+  <tr><td>Everything&#x27;s passing now except one test, and I&#x27;m pretty sure that one&#x27;s just flaky and has nothing to do with my change.</td><td>Tests pass. All but 1. The flaky case holds the last one.</td></tr>
 </table>
 
 <h2>Vocabulary</h2>
 <p>The words stay simple. One-syllable verbs. Concrete nouns. No hedge. No might. No perhaps. No it seems. No filler. No basically. No actually. No just.</p>
 <table>
-  <tr><th>Wikipedia</th><th>Claudish</th></tr>
-  <tr><td>It is generally accepted that approximately 1,500 persons died in the disaster. <a href="https://en.wikipedia.org/wiki/Titanic">Titanic</a></td><td>The disaster owns 1,500.</td></tr>
+  <tr><th>Plain</th><th>Claudish</th></tr>
+  <tr><td>I think the job might be failing because it can&#x27;t get to the key, but I&#x27;m not totally sure yet. It seems like it only happens when the vault is restarting, so maybe it&#x27;s a timing thing.</td><td>The job needs the key. The vault restart holds it. The timing window does the rest.</td></tr>
 </table>
 
 <h2>In practice</h2>
+<p>Each pair holds the same facts. The plain side comes first.</p>
 
 <h3>Status update</h3>
 <div class="pair">
-  <div class="claudish">The auth path lands today. The token refresh keeps the session the mobile client needs. No route drops the old header. Each service gets the new one. 14 of 14. The billing case stays open. The Postgres fix takes the Friday window.</div>
+  <div class="plain"><span class="label">Plain</span>Hey all, quick update. The auth changes are going out today. We made sure the token refresh doesn&#x27;t kill sessions on mobile, which was the big worry. I checked every service and they&#x27;re all on the new header now, nobody&#x27;s still sending the old one. Billing is still broken, sorry, but the Postgres fix should go out Friday during the maintenance window.</div>
+  <div class="claudish"><span class="label">Claudish</span>The auth path lands today. The token refresh keeps the session the mobile client needs. No route drops the old header. Each service gets the new one. The billing case stays open. The Postgres fix takes the Friday window.</div>
 </div>
 
 <h3>Incident note</h3>
 <div class="pair">
-  <div class="claudish">The deploy carries the bad config. The gateway takes it at 09:12. No health check covers the timeout value. Each pod holds the old connection. 6 of 9. The rollback lands at 09:40. The config spec now owns the limit.</div>
+  <div class="plain"><span class="label">Plain</span>So around 9:12 this morning a deploy went out with a bad config, and the gateway picked it up. None of our health checks look at the timeout value, so nothing caught it, and six of the nine pods ended up hanging onto old connections. We rolled it back around 9:40 and things recovered. Going forward the limit lives in the config spec, so this shouldn&#x27;t happen again.</div>
+  <div class="claudish"><span class="label">Claudish</span>The deploy carries the bad config. The gateway takes it at 09:12. No health check covers the timeout value. Each pod holds the old connection. 6 of 9. The rollback lands at 09:40. The config spec now owns the limit.</div>
 </div>
 
 <h3>Review comment</h3>
 <div class="pair">
-  <div class="claudish">The parser holds the buffer the writer needs. No test covers the empty case. The second pass does. Each branch gets one assert. The retry step keeps the old shape.</div>
+  <div class="plain"><span class="label">Plain</span>Looks good overall, but I noticed the parser holds onto the buffer the writer needs, so those two might step on each other. Also there&#x27;s no test for empty input, could you add one in the next round? Maybe one assert per branch. And the retry step is still using the old format, not sure if that&#x27;s on purpose.</div>
+  <div class="claudish"><span class="label">Claudish</span>The parser holds the buffer the writer needs. No test covers the empty case. The second pass does. Each branch gets one assert. The retry step keeps the old shape.</div>
 </div>
 
 <h2>Social media</h2>
 <p>The same rules hold outside engineering. The explainer, the ad and the short video take the voice. The subject changes. The shape keeps.</p>
 <table>
-  <tr><th>Wikipedia</th><th>Claudish</th></tr>
-  <tr><td>The systemic heart becomes inactive when the animal is swimming. <a href="https://en.wikipedia.org/wiki/Octopus">Octopus</a></td><td>The swim stops the systemic heart.</td></tr>
-  <tr><td>Further, they noted that sleep aids can disrupt that process, slowing clearance. <a href="https://en.wikipedia.org/wiki/Glymphatic_system">Glymphatic system</a></td><td>Sleep aids take the clearance window. The clearance slows.</td></tr>
-  <tr><td>Vacuum flasks are often used as insulated shipping containers. <a href="https://en.wikipedia.org/wiki/Vacuum_flask">Vacuum flask</a></td><td>The flask carries the shipment.</td></tr>
-  <tr><td>The craving is the motivational force behind the habit. <a href="https://en.wikipedia.org/wiki/Habit">Habit</a></td><td>The craving does the push. The habit follows.</td></tr>
+  <tr><th>Plain</th><th>Claudish</th></tr>
+  <tr><td>Okay, so octopuses have three hearts, which is already kind of wild. Two of them just pump blood through the gills, and the third one handles the rest of the body. And get this, that third heart actually stops when they swim, so they&#x27;d honestly rather crawl.</td><td>The octopus keeps three hearts. Two handle the gills. The third carries the rest. Swimming stops it. The crawl keeps it going.</td></tr>
+  <tr><td>I&#x27;ve had this bottle for about a year and it still keeps my water cold all day. Like, I fill it in the morning and there&#x27;s still ice in it at night. It fits in my car&#x27;s cup holder too, which my last one didn&#x27;t.</td><td>The bottle holds the cold. Morning to night. The ice keeps. Every cup holder takes it.</td></tr>
+  <tr><td>Honestly the first couple weeks are the hardest part of any new habit. If you can just get through those, it gets a lot easier, at least that&#x27;s been my experience.</td><td>The habit needs the first two weeks. Most people drop the window. Day 14 holds the turn.</td></tr>
 </table>
 
-<footer>The Wikipedia side holds verbatim text. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer>
+<footer>The page holds the guide.</footer>
 
 </main>
 </body>

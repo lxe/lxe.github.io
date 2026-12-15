@@ -46,13 +46,14 @@
   th, td { text-align: left; vertical-align: top; padding: .6rem .75rem; border-bottom: 1px solid var(--rule); }
   th { font-family: ui-sans-serif, system-ui, sans-serif; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
   td:first-child { color: var(--muted); }
+  td a { color: var(--muted); font-size: .8em; }
   table.verbs td:first-child { color: var(--accent); font-weight: 600; width: 7rem; }
-  .pair { display: grid; gap: .75rem; margin: 0 0 1.5rem; }
+  .pair { display: block; gap: .75rem; margin: 0 0 1.5rem; }
   .pair div { padding: .9rem 1.1rem; border-radius: 6px; background: var(--quote); }
   .pair .plain { color: var(--muted); }
   .pair .claudish { border-left: 3px solid var(--accent); }
   .label { display: block; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .35rem; color: var(--muted); }
-  @media (min-width: 720px) { .pair { grid-template-columns: 1fr 1fr; } }
+  
   footer { margin-top: 4rem; color: var(--muted); font-size: .85rem; font-family: ui-sans-serif, system-ui, sans-serif; }
 </style>
 </head>
@@ -69,9 +70,9 @@
 <p>Each period closes one fact. No colon. No semicolon. No dash. The prepositions stay out. The word order carries the link.</p>
 <p>No sentence leans on the one before. The reader does the sequence. The No-Each pair closes a case. Two sentences.</p>
 <table>
-  <tr><th>Plain</th><th>Claudish</th></tr>
-  <tr><td>The retry logic is holding a lock that the worker needs, and since there's no timeout, every request ends up waiting.</td><td>The retry path holds the lock the worker needs. No timeout clears it. Each request waits.</td></tr>
-  <tr><td>None of the routes drop the old header, and every service receives the new one.</td><td>No route drops the old header. Each service gets the new one.</td></tr>
+  <tr><th>Wikipedia</th><th>Claudish</th></tr>
+  <tr><td>None of the processes can make any progress. <a href="https://en.wikipedia.org/wiki/Deadlock_(computer_science)">Deadlock</a></td><td>No process gets the next step. Each one waits.</td></tr>
+  <tr><td>Cache writes must eventually be propagated to the backing store. <a href="https://en.wikipedia.org/wiki/Cache_(computing)">Cache</a></td><td>The backing store needs each cache write. The write lands later.</td></tr>
 </table>
 
 <h2>Subjects and verbs</h2>
@@ -91,73 +92,61 @@
   <tr><td>names</td><td>sets or identifies</td></tr>
 </table>
 <table>
-  <tr><th>Plain</th><th>Claudish</th></tr>
-  <tr><td>Session state is stored in the cache, and tokens are validated by the gateway.</td><td>The cache owns the session state. The gateway takes the token.</td></tr>
-  <tr><td>We're adding the new header to every route.</td><td>The new header lands on every route.</td></tr>
-  <tr><td>The config file is where the region gets set.</td><td>The config names the region.</td></tr>
+  <tr><th>Wikipedia</th><th>Claudish</th></tr>
+  <tr><td>Knowing the exact execution time of each task is an extremely rare situation. <a href="https://en.wikipedia.org/wiki/Load_balancing_(computing)">Load balancing</a></td><td>No scheduler holds the exact run time. Each task keeps its own.</td></tr>
 </table>
 
 <h2>Naming</h2>
 <p>The work gets a label at first sight. The label keeps it after. A proper noun plus one head word. Path, side, case, check, pass, fix, window, step, call, spec. No definition follows. The name carries it.</p>
 <p>The definite article does the back reference. The team already holds the label. No vague noun. No thing. No stuff. No issue. Each reference names one piece of work.</p>
 <table>
-  <tr><th>Plain</th><th>Claudish</th></tr>
-  <tr><td>That billing problem is still open, and the Postgres change needs to go out before we take another look at authentication.</td><td>The billing case stays open. The Postgres fix lands first. The auth path needs the second pass.</td></tr>
-  <tr><td>We'll deploy it during the maintenance window on Friday.</td><td>The Friday window takes it.</td></tr>
+  <tr><th>Wikipedia</th><th>Claudish</th></tr>
+  <tr><td>Successive dynasties expanded the wall system. <a href="https://en.wikipedia.org/wiki/Great_Wall_of_China">Great Wall of China</a></td><td>Each dynasty took the wall system further. No single one owns it.</td></tr>
 </table>
 
 <h2>Numbers</h2>
 <p>Each checked count goes in. The context owns the unit. A number takes the object slot. The queue holds 340.</p>
 <p>A tally takes its own sentence. It follows the claim. N of M. All N. The bare number. Exact values only. No about. No roughly. An uncounted number stays out.</p>
 <table>
-  <tr><th>Plain</th><th>Claudish</th></tr>
-  <tr><td>There are currently around 340 messages waiting in the queue.</td><td>The queue holds 340.</td></tr>
-  <tr><td>41 out of the 42 tests are passing now.</td><td>Tests pass. 41 of 42.</td></tr>
-  <tr><td>All 18 tables in the orders schema were migrated, and the index build has finished three of its five steps.</td><td>The migration covers the orders schema. All 18. The index build takes the rest. 3 of 5.</td></tr>
+  <tr><th>Wikipedia</th><th>Claudish</th></tr>
+  <tr><td>As of May 2024, 340 people have died on Everest. <a href="https://en.wikipedia.org/wiki/Mount_Everest">Mount Everest</a></td><td>Everest holds 340. The May 2024 count.</td></tr>
 </table>
 
 <h2>Vocabulary</h2>
 <p>The words stay simple. One-syllable verbs. Concrete nouns. No hedge. No might. No perhaps. No it seems. No filler. No basically. No actually. No just.</p>
 <table>
-  <tr><th>Plain</th><th>Claudish</th></tr>
-  <tr><td>The job is dependent on the availability of the key.</td><td>The job needs the key.</td></tr>
-  <tr><td>The fix is expected to be deployed on Tuesday.</td><td>The fix lands Tuesday.</td></tr>
-  <tr><td>It appears that the empty case may not currently be covered by tests.</td><td>No test covers the empty case.</td></tr>
+  <tr><th>Wikipedia</th><th>Claudish</th></tr>
+  <tr><td>It is generally accepted that approximately 1,500 persons died in the disaster. <a href="https://en.wikipedia.org/wiki/Titanic">Titanic</a></td><td>The disaster owns 1,500.</td></tr>
 </table>
 
-<h2>Full examples</h2>
-<p>Each pair holds the same facts. The plain side comes first.</p>
+<h2>In practice</h2>
 
 <h3>Status update</h3>
 <div class="pair">
-  <div class="plain"><span class="label">Plain</span>We're shipping the authentication changes today. Token refresh now preserves the session that mobile clients depend on. We checked all 14 services. None of them drop the old header, and all of them receive the new one. The billing problem is still open, and we plan to deploy the Postgres fix during Friday's maintenance window.</div>
-  <div class="claudish"><span class="label">Claudish</span>The auth path lands today. The token refresh keeps the session the mobile client needs. No route drops the old header. Each service gets the new one. 14 of 14. The billing case stays open. The Postgres fix takes the Friday window.</div>
+  <div class="claudish">The auth path lands today. The token refresh keeps the session the mobile client needs. No route drops the old header. Each service gets the new one. 14 of 14. The billing case stays open. The Postgres fix takes the Friday window.</div>
 </div>
 
 <h3>Incident note</h3>
 <div class="pair">
-  <div class="plain"><span class="label">Plain</span>At 09:12 a deploy pushed a bad config to the gateway. Our health checks don't look at the timeout value, so nobody noticed, and 6 of our 9 pods kept their old connections open. We rolled back at 09:40. The timeout limit is now defined in the config spec.</div>
-  <div class="claudish"><span class="label">Claudish</span>The deploy carries the bad config. The gateway takes it at 09:12. No health check covers the timeout value. Each pod holds the old connection. 6 of 9. The rollback lands at 09:40. The config spec now owns the limit.</div>
+  <div class="claudish">The deploy carries the bad config. The gateway takes it at 09:12. No health check covers the timeout value. Each pod holds the old connection. 6 of 9. The rollback lands at 09:40. The config spec now owns the limit.</div>
 </div>
 
 <h3>Review comment</h3>
 <div class="pair">
-  <div class="plain"><span class="label">Plain</span>The parser is holding onto a buffer that the writer needs. There's no test for empty input, so please add one in the next revision, with one assertion per branch. Also, the retry step still uses the old data format.</div>
-  <div class="claudish"><span class="label">Claudish</span>The parser holds the buffer the writer needs. No test covers the empty case. The second pass does. Each branch gets one assert. The retry step keeps the old shape.</div>
+  <div class="claudish">The parser holds the buffer the writer needs. No test covers the empty case. The second pass does. Each branch gets one assert. The retry step keeps the old shape.</div>
 </div>
 
 <h2>Social media</h2>
 <p>The same rules hold outside engineering. The explainer, the ad and the short video take the voice. The subject changes. The shape keeps.</p>
 <table>
-  <tr><th>Plain</th><th>Claudish</th></tr>
-  <tr><td>Octopuses have three hearts. Two pump blood through the gills, and the third pumps it to the rest of the body. That third heart stops when the octopus swims, which is why they prefer to crawl.</td><td>The octopus keeps three hearts. Two handle the gills. The third carries the rest. Swimming stops it. The crawl keeps it going.</td></tr>
-  <tr><td>Your brain clears out waste while you sleep. During deep sleep, fluid washes through the tissue and flushes away proteins that built up during the day.</td><td>The brain does the cleanup at night. Deep sleep carries the fluid. The fluid takes the waste the day left. No other window covers it.</td></tr>
-  <tr><td>The Great Wall wasn't built all at once. Different dynasties built and rebuilt it over about 2,000 years, and most of what tourists see today is from the Ming dynasty.</td><td>No single dynasty owns the Wall. Each one added a side. The Ming pass holds the part the tourists get.</td></tr>
-  <tr><td>Our bottle keeps drinks cold for 24 hours and hot for 12. It's made from recycled steel, fits any cup holder, and comes with a lifetime warranty.</td><td>The bottle holds cold. 24 hours. It holds hot. 12. The steel carries a second life. Every cup holder takes it. The warranty covers the lifetime.</td></tr>
-  <tr><td>Most people quit a new habit in the first two weeks. If you can make it to day 14, your odds of sticking with it go way up.</td><td>The habit needs the first two weeks. Most people drop the window. Day 14 holds the turn.</td></tr>
+  <tr><th>Wikipedia</th><th>Claudish</th></tr>
+  <tr><td>The systemic heart becomes inactive when the animal is swimming. <a href="https://en.wikipedia.org/wiki/Octopus">Octopus</a></td><td>The swim stops the systemic heart.</td></tr>
+  <tr><td>Further, they noted that sleep aids can disrupt that process, slowing clearance. <a href="https://en.wikipedia.org/wiki/Glymphatic_system">Glymphatic system</a></td><td>Sleep aids take the clearance window. The clearance slows.</td></tr>
+  <tr><td>Vacuum flasks are often used as insulated shipping containers. <a href="https://en.wikipedia.org/wiki/Vacuum_flask">Vacuum flask</a></td><td>The flask carries the shipment.</td></tr>
+  <tr><td>The craving is the motivational force behind the habit. <a href="https://en.wikipedia.org/wiki/Habit">Habit</a></td><td>The craving does the push. The habit follows.</td></tr>
 </table>
 
-<footer>The page holds the guide. All 7.</footer>
+<footer>The Wikipedia side holds verbatim text. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer>
 
 </main>
 </body>

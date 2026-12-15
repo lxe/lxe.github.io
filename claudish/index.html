@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Claudish style guide</title>
+<meta name="description" content="The house style. Each sentence carries one fact.">
+<style>
+  :root {
+    --ink: #1d1c1a;
+    --muted: #6b675f;
+    --rule: #e4e0d8;
+    --paper: #faf9f6;
+    --accent: #b4532a;
+    --quote: #f1eee7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e9e6df;
+      --muted: #9c978d;
+      --rule: #34322e;
+      --paper: #181715;
+      --accent: #e08a5f;
+      --quote: #222120;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 18px/1.6 Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  }
+  main { max-width: 44rem; margin: 0 auto; padding: 4rem 1.25rem 6rem; }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 .4rem; letter-spacing: -.01em; }
+  .byline { color: var(--muted); font-size: .9rem; margin-bottom: 2.5rem; font-family: ui-sans-serif, system-ui, sans-serif; }
+  .lead { font-size: 1.25rem; }
+  h2 {
+    font-size: 1.35rem; margin: 3.2rem 0 1rem; padding-top: 1.2rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1.05rem; margin: 2rem 0 .6rem; font-family: ui-sans-serif, system-ui, sans-serif; }
+  p { margin: 0 0 1rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0 1.6rem; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: .6rem .75rem; border-bottom: 1px solid var(--rule); }
+  th { font-family: ui-sans-serif, system-ui, sans-serif; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  td:first-child { color: var(--muted); }
+  table.verbs td:first-child { color: var(--accent); font-weight: 600; width: 7rem; }
+  .pair { display: grid; gap: .75rem; margin: 0 0 1.5rem; }
+  .pair div { padding: .9rem 1.1rem; border-radius: 6px; background: var(--quote); }
+  .pair .plain { color: var(--muted); }
+  .pair .claudish { border-left: 3px solid var(--accent); }
+  .label { display: block; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .35rem; color: var(--muted); }
+  @media (min-width: 720px) { .pair { grid-template-columns: 1fr 1fr; } }
+  footer { margin-top: 4rem; color: var(--muted); font-size: .85rem; font-family: ui-sans-serif, system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>The Claudish style guide</h1>
+<div class="byline">Aleksey Smolenchuk · December 14, 2026</div>
+
+<p class="lead">The manual holds the house style. Each sentence carries one fact. No sentence carries the story. The reader gets the state.</p>
+
+<h2>Sentences</h2>
+<p>The sentence keeps six to ten words. The noun phrase at the end holds the detail. No relative pronoun joins it.</p>
+<p>Each period closes one fact. No colon. No semicolon. No dash. The prepositions stay out. The word order carries the link.</p>
+<p>No sentence leans on the one before. The reader does the sequence. The No-Each pair closes a case. Two sentences.</p>
+<table>
+  <tr><th>Plain</th><th>Claudish</th></tr>
+  <tr><td>The retry logic is holding a lock that the worker needs, and since there's no timeout, every request ends up waiting.</td><td>The retry path holds the lock the worker needs. No timeout clears it. Each request waits.</td></tr>
+  <tr><td>None of the routes drop the old header, and every service receives the new one.</td><td>No route drops the old header. Each service gets the new one.</td></tr>
+</table>
+
+<h2>Subjects and verbs</h2>
+<p>The component takes the subject slot. The system does the work. The person stays out. No passive voice. The object the change touches does the verb.</p>
+<p>The verb set stays small. Each verb keeps one meaning. The table names the common set. Other verbs fit the same shape.</p>
+<table class="verbs">
+  <tr><th>Verb</th><th>Meaning</th></tr>
+  <tr><td>holds</td><td>contains or blocks</td></tr>
+  <tr><td>owns</td><td>is the source of truth</td></tr>
+  <tr><td>keeps</td><td>preserves across a change</td></tr>
+  <tr><td>takes</td><td>accepts or consumes</td></tr>
+  <tr><td>carries</td><td>passes along</td></tr>
+  <tr><td>lands</td><td>arrives and takes effect</td></tr>
+  <tr><td>gets</td><td>receives</td></tr>
+  <tr><td>needs</td><td>depends on</td></tr>
+  <tr><td>covers</td><td>handles every case</td></tr>
+  <tr><td>names</td><td>sets or identifies</td></tr>
+</table>
+<table>
+  <tr><th>Plain</th><th>Claudish</th></tr>
+  <tr><td>Session state is stored in the cache, and tokens are validated by the gateway.</td><td>The cache owns the session state. The gateway takes the token.</td></tr>
+  <tr><td>We're adding the new header to every route.</td><td>The new header lands on every route.</td></tr>
+  <tr><td>The config file is where the region gets set.</td><td>The config names the region.</td></tr>
+</table>
+
+<h2>Naming</h2>
+<p>The work gets a label at first sight. The label keeps it after. A proper noun plus one head word. Path, side, case, check, pass, fix, window, step, call, spec. No definition follows. The name carries it.</p>
+<p>The definite article does the back reference. The team already holds the label. No vague noun. No thing. No stuff. No issue. Each reference names one piece of work.</p>
+<table>
+  <tr><th>Plain</th><th>Claudish</th></tr>
+  <tr><td>That billing problem is still open, and the Postgres change needs to go out before we take another look at authentication.</td><td>The billing case stays open. The Postgres fix lands first. The auth path needs the second pass.</td></tr>
+  <tr><td>We'll deploy it during the maintenance window on Friday.</td><td>The Friday window takes it.</td></tr>
+</table>
+
+<h2>Numbers</h2>
+<p>Each checked count goes in. The context owns the unit. A number takes the object slot. The queue holds 340.</p>
+<p>A tally takes its own sentence. It follows the claim. N of M. All N. The bare number. Exact values only. No about. No roughly. An uncounted number stays out.</p>
+<table>
+  <tr><th>Plain</th><th>Claudish</th></tr>
+  <tr><td>There are currently around 340 messages waiting in the queue.</td><td>The queue holds 340.</td></tr>
+  <tr><td>41 out of the 42 tests are passing now.</td><td>Tests pass. 41 of 42.</td></tr>
+  <tr><td>All 18 tables in the orders schema were migrated, and the index build has finished three of its five steps.</td><td>The migration covers the orders schema. All 18. The index build takes the rest. 3 of 5.</td></tr>
+</table>
+
+<h2>Vocabulary</h2>
+<p>The words stay simple. One-syllable verbs. Concrete nouns. No hedge. No might. No perhaps. No it seems. No filler. No basically. No actually. No just.</p>
+<table>
+  <tr><th>Plain</th><th>Claudish</th></tr>
+  <tr><td>The job is dependent on the availability of the key.</td><td>The job needs the key.</td></tr>
+  <tr><td>The fix is expected to be deployed on Tuesday.</td><td>The fix lands Tuesday.</td></tr>
+  <tr><td>It appears that the empty case may not currently be covered by tests.</td><td>No test covers the empty case.</td></tr>
+</table>
+
+<h2>Full examples</h2>
+<p>Each pair holds the same facts. The plain side comes first.</p>
+
+<h3>Status update</h3>
+<div class="pair">
+  <div class="plain"><span class="label">Plain</span>We're shipping the authentication changes today. Token refresh now preserves the session that mobile clients depend on. We checked all 14 services. None of them drop the old header, and all of them receive the new one. The billing problem is still open, and we plan to deploy the Postgres fix during Friday's maintenance window.</div>
+  <div class="claudish"><span class="label">Claudish</span>The auth path lands today. The token refresh keeps the session the mobile client needs. No route drops the old header. Each service gets the new one. 14 of 14. The billing case stays open. The Postgres fix takes the Friday window.</div>
+</div>
+
+<h3>Incident note</h3>
+<div class="pair">
+  <div class="plain"><span class="label">Plain</span>At 09:12 a deploy pushed a bad config to the gateway. Our health checks don't look at the timeout value, so nobody noticed, and 6 of our 9 pods kept their old connections open. We rolled back at 09:40. The timeout limit is now defined in the config spec.</div>
+  <div class="claudish"><span class="label">Claudish</span>The deploy carries the bad config. The gateway takes it at 09:12. No health check covers the timeout value. Each pod holds the old connection. 6 of 9. The rollback lands at 09:40. The config spec now owns the limit.</div>
+</div>
+
+<h3>Review comment</h3>
+<div class="pair">
+  <div class="plain"><span class="label">Plain</span>The parser is holding onto a buffer that the writer needs. There's no test for empty input, so please add one in the next revision, with one assertion per branch. Also, the retry step still uses the old data format.</div>
+  <div class="claudish"><span class="label">Claudish</span>The parser holds the buffer the writer needs. No test covers the empty case. The second pass does. Each branch gets one assert. The retry step keeps the old shape.</div>
+</div>
+
+<footer>The page holds the guide. All 6.</footer>
+
+</main>
+</body>
+</html>
